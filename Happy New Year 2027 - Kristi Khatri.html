@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027, Kristi Khatri ❤️</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Great Vibes, Playfair Display, Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Poppins"', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#0c0b1d',
+                        plum: '#1e1033',
+                        rosegold: '#f4a2b8',
+                        champagne: '#f5d07a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Midnight-Romantic Gradient */
+        body {
+            background: radial-gradient(circle at top center, #24123b 0%, #140d29 45%, #090817 100%);
+            color: #fdf2f8;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Background Starry & Fireworks Canvas */
+        #bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Main Content Wrapper above Canvas */
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(245, 208, 122, 0.22);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 0 18px rgba(244, 162, 184, 0.05);
+        }
+
+        /* Glowing Text Effects */
+        .text-glow-gold {
+            text-shadow: 0 0 18px rgba(245, 208, 122, 0.55), 0 0 36px rgba(244, 162, 184, 0.35);
+        }
+
+        .text-glow-pink {
+            text-shadow: 0 0 14px rgba(244, 162, 184, 0.6);
+        }
+
+        /* Glowing Button */
+        .btn-romantic {
+            background: linear-gradient(135deg, #f472b6 0%, #d97706 50%, #f5d07a 100%);
+            background-size: 200% auto;
+            transition: all 0.35s ease;
+            box-shadow: 0 6px 22px rgba(244, 114, 182, 0.4);
+        }
+        .btn-romantic:hover {
+            background-position: right center;
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 28px rgba(245, 208, 122, 0.5);
+        }
+        .btn-romantic:active {
+            transform: scale(0.97);
+        }
+
+        /* 3D Flip Card Styles */
+        .flip-card {
+            perspective: 1000px;
+            height: 230px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            text-align: center;
+        }
+        .flip-card-front {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(244, 162, 184, 0.08));
+            border: 1px solid rgba(245, 208, 122, 0.28);
+            backdrop-filter: blur(12px);
+        }
+        .flip-card-back {
+            background: linear-gradient(145deg, rgba(244, 114, 182, 0.2), rgba(30, 16, 51, 0.92));
+            border: 1px solid rgba(244, 162, 184, 0.55);
+            transform: rotateY(180deg);
+            box-shadow: 0 0 24px rgba(244, 114, 182, 0.25);
+        }
+
+        /* Floating Heart Reaction Animation */
+        @keyframes floatUpFade {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.8);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-90px) scale(1.4);
+            }
+        }
+        .floating-heart {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUpFade 1.2s ease-out forwards;
+            font-size: 1.5rem;
+            z-index: 30;
+        }
+
+        /* Game Canvas Touch Lock */
+        #gameCanvas {
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            border-radius: 1rem;
+            background: linear-gradient(180deg, rgba(15, 11, 34, 0.85) 0%, rgba(36, 15, 56, 0.9) 100%);
+            border: 1px solid rgba(245, 208, 122, 0.35);
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Envelope Animation */
+        .envelope-container {
+            transition: all 0.5s ease;
+        }
+        .letter-paper {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.9s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.7s ease, padding 0.6s ease;
+        }
+        .letter-paper.open {
+            max-height: 1200px;
+            opacity: 1;
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+
+        /* Subtle Pulse for Wax Seal */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 15px rgba(244, 114, 182, 0.5); }
+            50% { transform: scale(1.06); box-shadow: 0 0 28px rgba(245, 208, 122, 0.75); }
+        }
+        .wax-seal {
+            animation: softPulse 2.4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-400/30 selection:text-amber-200">
+
+    <!-- Animated Starry Sky, Floating Hearts & Fireworks Background -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Main Content Wrapper -->
+    <div class="content-wrapper pb-24 sm:pb-12">
+
+        <!-- Sticky Top Navigation (Desktop & Mobile Friendly) -->
+        <nav class="sticky top-3 z-40 mx-auto max-w-2xl px-3">
+            <div class="glass-card rounded-full px-3 py-2 flex items-center justify-around sm:justify-center sm:gap-6 text-xs sm:text-sm font-medium text-pink-100/90">
+                <a href="#home" class="px-2.5 py-1.5 rounded-full hover:bg-white/10 hover:text-amber-200 transition">Home</a>
+                <a href="#special" class="px-2.5 py-1.5 rounded-full hover:bg-white/10 hover:text-amber-200 transition">Special Things</a>
+                <a href="#quotes" class="px-2.5 py-1.5 rounded-full hover:bg-white/10 hover:text-amber-200 transition">Love Notes</a>
+                <a href="#game" class="px-2.5 py-1.5 rounded-full hover:bg-white/10 hover:text-amber-200 transition">Mini Game</a>
+                <a href="#letter" class="px-2.5 py-1.5 rounded-full hover:bg-white/10 hover:text-amber-200 transition">Letter</a>
+            </div>
+        </nav>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 1: HERO & NEW YEAR 2027 WISH                      -->
+        <!-- ========================================================= -->
+        <section id="home" class="min-h-[88vh] flex flex-col items-center justify-center text-center px-4 pt-12 pb-16">
+            <div class="max-w-3xl mx-auto space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm tracking-widest uppercase text-amber-200">
+                    <span>✨</span> Welcome 2027 <span>✨</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold leading-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-pink-200 to-amber-300 text-glow-gold">
+                    Happy New Year 2027, <br class="hidden sm:block" />
+                    <span class="font-script text-5xl sm:text-7xl md:text-8xl font-normal text-pink-200 block mt-2">Kristi Khatri ❤️</span>
+                </h1>
+
+                <p class="text-base sm:text-xl text-pink-100/85 font-light tracking-wide">
+                    With all my love, <span class="text-amber-200 font-medium">Aryan Raj</span>
+                </p>
+
+                <!-- Interactive Surprise Button -->
+                <div class="pt-4">
+                    <button id="surpriseBtn" class="btn-romantic text-midnight font-semibold px-7 py-3.5 rounded-full text-sm sm:text-base tracking-wide cursor-pointer">
+                        Tap for New Year Surprise 🎆
+                    </button>
+                </div>
+
+                <!-- Hidden Surprise Wish Card -->
+                <div id="surpriseWishCard" class="hidden mt-8 glass-card rounded-3xl p-6 sm:p-8 max-w-xl mx-auto border border-amber-300/40 transition-all duration-500 transform scale-95 opacity-0">
+                    <p class="font-script text-3xl sm:text-4xl text-amber-200 mb-3">Meri Pyari Kristi ✨</p>
+                    <p class="text-sm sm:text-base text-pink-50/90 leading-relaxed">
+                        Naya saal 2027 tumhari zindagi mein dher saari khushiyan, success, aur endless smiles lekar aaye.
+                        Meri bas yahi dua hai ki is saal bhi hum dono saath rahein, ek dusre ka haath thaamein, aur har din ko aur bhi khoobsurat banayein.
+                        Thank you meri life ko itna special banane ke liye! ❤️🥂
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 2: TUMHARE BAARE MEIN KUCH ACHHI BAATEIN          -->
+        <!-- ========================================================= -->
+        <section id="special" class="py-16 px-4 max-w-5xl mx-auto">
+            <div class="text-center mb-12 space-y-2">
+                <p class="text-xs sm:text-sm uppercase tracking-widest text-amber-200/90">Why You Are So Special</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pink-100 text-glow-pink">
+                    Tumhare Baare Mein Kuch Achhi Baatein
+                </h2>
+                <p class="text-xs sm:text-sm text-pink-200/75">Har card par tap karke dekho ✨</p>
+            </div>
+
+            <!-- 6 Interactive 3D Flip Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-4xl mb-3">😊</span>
+                            <h3 class="font-serif text-xl font-semibold text-amber-200">Tumhari Smile</h3>
+                            <p class="text-xs text-pink-200/70 mt-2">Tap to flip ↻</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-sm text-pink-50 leading-relaxed">
+                                "Kristi, tumhari ek chhoti si smile mera poora din bana deti hai. Chahe kitna bhi stress ho, tumhe haste hue dekh kar sab theek lagne lagta hai."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-4xl mb-3">💬</span>
+                            <h3 class="font-serif text-xl font-semibold text-amber-200">Tumhari Baatein</h3>
+                            <p class="text-xs text-pink-200/70 mt-2">Tap to flip ↻</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-sm text-pink-50 leading-relaxed">
+                                "Tumse baat karte waqt time ka pata hi nahi chalta. Tumhari har chhoti badi baat sunna mera favourite part of the day hota hai."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-4xl mb-3">🤍</span>
+                            <h3 class="font-serif text-xl font-semibold text-amber-200">Tumhara Care Karna</h3>
+                            <p class="text-xs text-pink-200/70 mt-2">Tap to flip ↻</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-sm text-pink-50 leading-relaxed">
+                                "Jis tarah tum bina kahe meri baatein samajh jaati ho aur meri care karti ho, woh mujhe har din aur zyada lucky feel karata hai."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-4xl mb-3">✨</span>
+                            <h3 class="font-serif text-xl font-semibold text-amber-200">Hamari Yaadein</h3>
+                            <p class="text-xs text-pink-200/70 mt-2">Tap to flip ↻</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-sm text-pink-50 leading-relaxed">
+                                "Pichhle saal ke har wo pal jo humne saath bitaye, meri sabse khoobsurat yaadein hain. Ab 2027 mein aur bhi pyaari memories banani hain."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-4xl mb-3">🌙</span>
+                            <h3 class="font-serif text-xl font-semibold text-amber-200">Mera Sukoon</h3>
+                            <p class="text-xs text-pink-200/70 mt-2">Tap to flip ↻</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-sm text-pink-50 leading-relaxed">
+                                "Duniya ki bheed mein agar kahin mujhe asli sukoon milta hai, toh woh sirf tumhare saath hai. You are truly my safe place, Kristi."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-4xl mb-3">🥂</span>
+                            <h3 class="font-serif text-xl font-semibold text-amber-200">2027 Ka Vaada</h3>
+                            <p class="text-xs text-pink-200/70 mt-2">Tap to flip ↻</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="text-sm text-pink-50 leading-relaxed">
+                                "2027 mein mera vaada hai ki main hamesha tumhara saath dunga, tumhe support karunga, aur har din tumhe pehle se zyada pyaar karunga."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 3: LOVE KI ACHHI BAATEIN & 2027 PROMISES          -->
+        <!-- ========================================================= -->
+        <section id="quotes" class="py-16 px-4 max-w-3xl mx-auto">
+            <div class="text-center mb-10 space-y-2">
+                <p class="text-xs sm:text-sm uppercase tracking-widest text-amber-200/90">Heartfelt Words</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pink-100 text-glow-pink">
+                    Love Ki Achhi Baatein & 2027 Promises
+                </h2>
+            </div>
+
+            <div id="quoteBox" class="relative glass-card rounded-3xl p-7 sm:p-10 text-center overflow-hidden">
+                <div class="text-amber-300/70 text-3xl font-serif mb-3">“</div>
+                <p id="quoteText" class="text-base sm:text-xl text-pink-50 font-light leading-relaxed min-h-[96px] flex items-center justify-center transition-opacity duration-300">
+                    Loading love note...
+                </p>
+                <p id="quoteTag" class="text-xs uppercase tracking-widest text-amber-200/80 mt-4"></p>
+
+                <!-- Controls -->
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                    <button id="prevQuoteBtn" class="px-4 py-2.5 rounded-full glass-card hover:bg-white/15 text-sm text-pink-100 transition cursor-pointer">
+                        ← Previous
+                    </button>
+
+                    <button id="sendHeartBtn" class="btn-romantic text-midnight font-semibold px-5 py-2.5 rounded-full text-sm cursor-pointer flex items-center gap-2">
+                        <span>Send a Heart ❤️</span>
+                        <span id="heartCount" class="bg-midnight/20 px-2 py-0.5 rounded-full text-xs">0</span>
+                    </button>
+
+                    <button id="nextQuoteBtn" class="px-4 py-2.5 rounded-full glass-card hover:bg-white/15 text-sm text-pink-100 transition cursor-pointer">
+                        Next →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 4: INTERACTIVE MINI-GAME — "CATCH ARYAN'S LOVE"   -->
+        <!-- ========================================================= -->
+        <section id="game" class="py-16 px-4 max-w-3xl mx-auto">
+            <div class="text-center mb-8 space-y-2">
+                <p class="text-xs sm:text-sm uppercase tracking-widest text-amber-200/90">Play For A Secret Message</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pink-100 text-glow-pink">
+                    Catch Aryan's Love ❤️
+                </h2>
+                <p class="text-xs sm:text-sm text-pink-200/80 max-w-md mx-auto">
+                    Basket ko move karo (touch-drag ya arrow keys se). Catch pink hearts (+1) & golden 2027 stars (+2), aur rainclouds (-1) se bacho! Reach <strong>15 points</strong> to unlock a secret!
+                </p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-4 sm:p-6">
+                <!-- Score & Progress Header -->
+                <div class="flex items-center justify-between mb-3 text-sm">
+                    <div class="font-medium text-amber-200">
+                        Score: <span id="gameScore" class="text-lg font-bold text-white">0</span> / 15
+                    </div>
+                    <div class="text-xs text-pink-200/80">
+                        ❤️ +1 &nbsp;|&nbsp; ⭐ +2 &nbsp;|&nbsp; 🌧️ -1
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-white/10 rounded-full h-2.5 mb-4 overflow-hidden">
+                    <div id="gameProgressBar" class="bg-gradient-to-r from-pink-400 to-amber-300 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <!-- Responsive Game Canvas Container -->
+                <div id="gameContainer" class="relative w-full h-[360px] sm:h-[420px]">
+                    <canvas id="gameCanvas"></canvas>
+
+                    <!-- Start Overlay -->
+                    <div id="gameStartOverlay" class="absolute inset-0 flex flex-col items-center justify-center bg-midnight/75 backdrop-blur-sm rounded-2xl p-6 text-center">
+                        <div class="text-5xl mb-3">💖</div>
+                        <h3 class="font-serif text-2xl text-amber-200 mb-2">Ready, Kristi?</h3>
+                        <p class="text-xs sm:text-sm text-pink-100/80 mb-5 max-w-xs">
+                            15 points collect karo aur Aryan ka secret New Year message unlock karo!
+                        </p>
+                        <button id="startGameBtn" class="btn-romantic text-midnight font-semibold px-7 py-3 rounded-full text-sm cursor-pointer">
+                            Start Game 🎮
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game Controls Row Outside Canvas -->
+                <div class="mt-4 flex items-center justify-center gap-3">
+                    <button id="restartGameBtn" class="px-5 py-2 rounded-full glass-card hover:bg-white/15 text-xs sm:text-sm text-pink-100 transition cursor-pointer">
+                        Restart Game ↻
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 5: HEARTFELT NEW YEAR LETTER                      -->
+        <!-- ========================================================= -->
+        <section id="letter" class="py-16 px-4 max-w-3xl mx-auto">
+            <div class="text-center mb-10 space-y-2">
+                <p class="text-xs sm:text-sm uppercase tracking-widest text-amber-200/90">From My Heart To Yours</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pink-100 text-glow-pink">
+                    A New Year Letter For You
+                </h2>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-10 text-center envelope-container">
+                <!-- Sealed Envelope Button -->
+                <div id="envelopeHeader" class="flex flex-col items-center">
+                    <button id="openLetterBtn" class="wax-seal w-20 h-20 rounded-full bg-gradient-to-br from-pink-500 to-amber-400 flex items-center justify-center text-3xl shadow-lg cursor-pointer mb-4">
+                        💌
+                    </button>
+                    <p id="envelopePrompt" class="text-sm sm:text-base text-amber-200 font-medium">
+                        Open Aryan's Letter 💌
+                    </p>
+                </div>
+
+                <!-- Letter Paper (Expands smoothly on click) -->
+                <div id="letterContent" class="letter-paper text-left mt-2 border-t border-amber-200/20">
+                    <p class="font-serif text-xl sm:text-2xl text-amber-200 mb-4">Dear Kristi,</p>
+                    <div class="space-y-4 text-sm sm:text-base text-pink-50/90 leading-relaxed font-light">
+                        <p>
+                            Happy New Year 2027, meri jaan! Naya saal shuru ho raha hai, aur main bas itna kehna chahta hoon ki pichhla saal meri zindagi ka sabse khoobsurat saal tha kyunki tum usmein thi.
+                        </p>
+                        <p>
+                            Tumhare saath bitaya hua har pal, tumhari hansi, tumhari chhoti-chhoti baatein aur tumhara pyaar—ye sab mere liye kisi bhi gift se badhkar hain. Tumne mujhe sikhaya hai ki asli khushi aur sukoon kya hota hai.
+                        </p>
+                        <p>
+                            Is naye saal 2027 mein, meri bas yahi wish hai ki tumhare saare sapne poore hon, tum hamesha khush raho, aur hum dono aise hi ek dusre ka haath thaam kar har mushkil aur har khushi saath paar karein.
+                        </p>
+                        <p>
+                            Thank you for being you, Kristi. Thank you for choosing me every single day.
+                        </p>
+                    </div>
+                    <div class="mt-8 text-right">
+                        <p class="text-sm text-pink-200/80">Forever yours,</p>
+                        <p class="font-script text-4xl text-amber-200 mt-1">Aryan Raj ❤️</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- FOOTER                                                    -->
+        <!-- ========================================================= -->
+        <footer class="pt-10 pb-6 text-center px-4">
+            <p class="text-xs sm:text-sm text-pink-200/70">
+                Made with ❤️ by <span class="text-amber-200 font-medium">Aryan Raj</span> for <span class="text-pink-200 font-medium">Kristi Khatri</span> • Welcome 2027
+            </p>
+        </footer>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECRET ROMANTIC WIN MODAL (GAME REWARD)                   -->
+    <!-- ========================================================= -->
+    <div id="winModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-midnight/80 backdrop-blur-md p-4">
+        <div class="glass-card rounded-3xl p-7 sm:p-9 max-w-md w-full text-center border border-amber-300/50 shadow-2xl transform transition-all">
+            <div class="text-5xl mb-3">💍❤️🎆</div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-amber-200 mb-3">
+                You caught my heart, Kristi!
+            </h3>
+            <p class="text-sm sm:text-base text-pink-100/90 leading-relaxed mb-6">
+                Happy New Year 2027 — Always yours, <br />
+                <span class="font-script text-3xl text-amber-200 block mt-2">Aryan Raj ❤️</span>
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button id="playAgainModalBtn" class="btn-romantic text-midnight font-semibold px-6 py-2.5 rounded-full text-sm cursor-pointer">
+                    Play Again 🎮
+                </button>
+                <button id="closeModalBtn" class="px-6 py-2.5 rounded-full glass-card hover:bg-white/15 text-sm text-pink-100 cursor-pointer">
+                    Close ✨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT: BACKGROUND, QUOTES, GAME, ENVELOPE            -->
+    <!-- ========================================================= -->
+    <script>
+        /* ============================================================
+           1. BACKGROUND CANVAS: STARS, FLOATING HEARTS & FIREWORKS
+           ============================================================ */
+        const bgCanvas = document.getElementById('bgCanvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let bgW = 0, bgH = 0;
+
+        const stars = [];
+        const bgHearts = [];
+        const fireworks = [];
+
+        function resizeBgCanvas() {
+            bgW = bgCanvas.width = window.innerWidth;
+            bgH = bgCanvas.height = window.innerHeight;
+        }
+
+        function initBgElements() {
+            stars.length = 0;
+            const starCount = Math.min(120, Math.floor((bgW * bgH) / 9000));
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * bgW,
+                    y: Math.random() * bgH,
+                    r: Math.random() * 1.6 + 0.4,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.015 + 0.005
+                });
+            }
+
+            bgHearts.length = 0;
+            for (let i = 0; i < 14; i++) {
+                bgHearts.push({
+                    x: Math.random() * bgW,
+                    y: Math.random() * bgH,
+                    size: Math.random() * 10 + 8,
+                    speedY: Math.random() * 0.35 + 0.15,
+                    alpha: Math.random() * 0.25 + 0.08
+                });
+            }
+        }
+
+        // Spawn a single firework burst at (x, y)
+        function spawnFirework(x, y, count = 36) {
+            const colors = ['#f5d07a', '#f472b6', '#fbcfe8', '#fde68a', '#fb7185'];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.2);
+                const speed = Math.random() * 3.8 + 1.5;
+                fireworks.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: Math.random() * 0.016 + 0.012,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: Math.random() * 2.5 + 1.5,
+                    isHeart: Math.random() < 0.22
+                });
+            }
+        }
+
+        // Big celebration burst for Surprise Button & Game Win
+        function triggerBigCelebration() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const rx = bgW * (0.18 + Math.random() * 0.64);
+                    const ry = bgH * (0.15 + Math.random() * 0.45);
+                    spawnFirework(rx, ry, 48);
+                }, i * 260);
+            }
+        }
+
+        function animateBg() {
+            bgCtx.clearRect(0, 0, bgW, bgH);
+
+            // Draw Twinkling Stars
+            for (const s of stars) {
+                s.alpha += s.speed;
+                if (s.alpha >= 1 || s.alpha <= 0.15) s.speed *= -1;
+                bgCtx.beginPath();
+                bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                bgCtx.fillStyle = `rgba(255, 245, 225, ${Math.max(0.1, s.alpha)})`;
+                bgCtx.fill();
+            }
+
+            // Draw Subtle Floating Hearts
+            for (const h of bgHearts) {
+                h.y -= h.speedY;
+                if (h.y < -30) {
+                    h.y = bgH + 20;
+                    h.x = Math.random() * bgW;
+                }
+                bgCtx.save();
+                bgCtx.globalAlpha = h.alpha;
+                bgCtx.font = `${h.size}px serif`;
+                bgCtx.fillText('❤️', h.x, h.y);
+                bgCtx.restore();
+            }
+
+            // Occasional gentle random firework
+            if (Math.random() < 0.008) {
+                spawnFirework(bgW * (0.15 + Math.random() * 0.7), bgH * (0.12 + Math.random() * 0.4), 24);
+            }
+
+            // Update & Draw Firework Particles
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                const p = fireworks[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.035; // gentle gravity
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    fireworks.splice(i, 1);
+                    continue;
+                }
+
+                bgCtx.save();
+                bgCtx.globalAlpha = p.alpha;
+                if (p.isHeart) {
+                    bgCtx.font = `${p.size * 5}px serif`;
+                    bgCtx.fillText('💖', p.x, p.y);
+                } else {
+                    bgCtx.beginPath();
+                    bgCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    bgCtx.fillStyle = p.color;
+                    bgCtx.fill();
+                }
+                bgCtx.restore();
+            }
+
+            requestAnimationFrame(animateBg);
+        }
+
+        /* ============================================================
+           2. HERO SURPRISE BUTTON
+           ============================================================ */
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const surpriseWishCard = document.getElementById('surpriseWishCard');
+
+        surpriseBtn.addEventListener('click', () => {
+            triggerBigCelebration();
+            if (surpriseWishCard.classList.contains('hidden')) {
+                surpriseWishCard.classList.remove('hidden');
+                setTimeout(() => {
+                    surpriseWishCard.classList.remove('scale-95', 'opacity-0');
+                    surpriseWishCard.classList.add('scale-100', 'opacity-100');
+                }, 30);
+            }
+        });
+
+        /* ============================================================
+           3. LOVE QUOTES & 2027 PROMISES CAROUSEL
+           ============================================================ */
+        const quotes = [
+            { text: "2027 mein hum saath grow karenge, ek dusre ke sapno ko support karenge, aur har chhoti khushi ko celebrate karenge.", tag: "2027 Promise #1" },
+            { text: "Tumhare saath hona matlab har din ek nayi wajah milna muskurane ki. Thank you for being my favourite person, Kristi.", tag: "Love Note" },
+            { text: "Main vaada karta hoon ki chahe kitni bhi busy life ho, tumhare liye waqt aur meri priority hamesha sabse upar rahegi.", tag: "2027 Promise #2" },
+            { text: "Pyaar sirf bade gestures mein nahi hota, balki har roz ek dusre ki care karne aur honest rehne mein hota hai.", tag: "Heartfelt Truth" },
+            { text: "Is naye saal mein hum aur bhi zyada ghoomenge, hasenge, aur aisi yaadein banayenge jo zindagi bhar yaad rahein.", tag: "2027 Promise #3" },
+            { text: "Jab bhi tum thak jao ya udaas ho, bas yaad rakhna—Aryan hamesha tumhare saath khada hai, bina kisi shart ke.", tag: "Always Yours" },
+            { text: "You don't just make my days brighter, Kristi—you make me want to be a better person every single day.", tag: "Love Note" },
+            { text: "2027 ka sabse bada goal: Tumhari smile ko kabhi kam na hone dena aur har din tumhe aur zyada pyaar karna.", tag: "2027 Promise #4" },
+            { text: "Saal badalte rahenge, par mera tumhare liye pyaar aur respect har guzarte din ke saath aur gehra hota jayega.", tag: "Forever Promise" }
+        ];
+
+        let currentQuoteIdx = 0;
+        let heartReactionCount = 0;
+        const quoteTextEl = document.getElementById('quoteText');
+        const quoteTagEl = document.getElementById('quoteTag');
+        const quoteBox = document.getElementById('quoteBox');
+        const heartCountEl = document.getElementById('heartCount');
+
+        function renderQuote(index) {
+            quoteTextEl.style.opacity = 0;
+            setTimeout(() => {
+                quoteTextEl.textContent = quotes[index].text;
+                quoteTagEl.textContent = `— ${quotes[index].tag} (${index + 1}/${quotes.length})`;
+                quoteTextEl.style.opacity = 1;
+            }, 180);
+        }
+
+        document.getElementById('prevQuoteBtn').addEventListener('click', () => {
+            currentQuoteIdx = (currentQuoteIdx - 1 + quotes.length) % quotes.length;
+            renderQuote(currentQuoteIdx);
+        });
+
+        document.getElementById('nextQuoteBtn').addEventListener('click', () => {
+            currentQuoteIdx = (currentQuoteIdx + 1) % quotes.length;
+            renderQuote(currentQuoteIdx);
+        });
+
+        document.getElementById('sendHeartBtn').addEventListener('click', () => {
+            heartReactionCount++;
+            heartCountEl.textContent = heartReactionCount;
+
+            // Spawn floating hearts inside quote box
+            const emojis = ['❤️', '💖', '💕', '✨'];
+            for (let i = 0; i < 4; i++) {
+                const span = document.createElement('span');
+                span.className = 'floating-heart';
+                span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                span.style.left = `${20 + Math.random() * 60}%`;
+                span.style.bottom = '24px';
+                quoteBox.appendChild(span);
+                setTimeout(() => span.remove(), 1200);
+            }
+        });
+
+        /* ============================================================
+           4. MINI-GAME: "CATCH ARYAN'S LOVE ❤️"
+           ============================================================ */
+        const gameCanvas = document.getElementById('gameCanvas');
+        const gCtx = gameCanvas.getContext('2d');
+        const gameContainer = document.getElementById('gameContainer');
+        const gameScoreEl = document.getElementById('gameScore');
+        const gameProgressBar = document.getElementById('gameProgressBar');
+        const gameStartOverlay = document.getElementById('gameStartOverlay');
+        const winModal = document.getElementById('winModal');
+
+        let gW = 0, gH = 0;
+        let gameRunning = false;
+        let score = 0;
+        const GOAL_SCORE = 15;
+        let items = [];
+        let popups = [];
+        let spawnTimer = 0;
+        let keys = { left: false, right: false };
+
+        const basket = {
+            x: 150,
+            y: 300,
+            w: 76,
+            h: 26,
+            speed: 7
+        };
+
+        function resizeGameCanvas() {
+            const rect = gameContainer.getBoundingClientRect();
+            gW = gameCanvas.width = rect.width;
+            gH = gameCanvas.height = rect.height;
+            basket.y = gH - 42;
+            basket.x = Math.max(basket.w / 2, Math.min(gW - basket.w / 2, basket.x));
+        }
+
+        function updateScoreUI() {
+            gameScoreEl.textContent = score;
+            const pct = Math.min(100, (score / GOAL_SCORE) * 100);
+            gameProgressBar.style.width = `${pct}%`;
+        }
+
+        function resetGame() {
+            score = 0;
+            items = [];
+            popups = [];
+            spawnTimer = 0;
+            basket.x = gW / 2;
+            updateScoreUI();
+            gameStartOverlay.classList.add('hidden');
+            winModal.classList.add('hidden');
+            winModal.classList.remove('flex');
+            gameRunning = true;
+        }
+
+        function spawnFallingItem() {
+            const rand = Math.random();
+            let type = 'heart';
+            if (rand > 0.78) type = 'cloud';
+            else if (rand > 0.56) type = 'star';
+
+            items.push({
+                x: 24 + Math.random() * (gW - 48),
+                y: -25,
+                speed: 2.1 + Math.random() * 1.6,
+                type,
+                size: type === 'star' ? 24 : 26
+            });
+        }
+
+        function addPopup(x, y, text, color) {
+            popups.push({ x, y, text, color, alpha: 1 });
+        }
+
+        function triggerGameWin() {
+            gameRunning = false;
+            triggerBigCelebration();
+            winModal.classList.remove('hidden');
+            winModal.classList.add('flex');
+        }
+
+        function gameLoop() {
+            gCtx.clearRect(0, 0, gW, gH);
+
+            if (gameRunning) {
+                // Keyboard movement
+                if (keys.left) basket.x -= basket.speed;
+                if (keys.right) basket.x += basket.speed;
+                basket.x = Math.max(basket.w / 2, Math.min(gW - basket.w / 2, basket.x));
+
+                // Spawn items
+                spawnTimer++;
+                if (spawnTimer > 38) {
+                    spawnFallingItem();
+                    spawnTimer = 0;
+                }
+
+                // Update & draw falling items
+                for (let i = items.length - 1; i >= 0; i--) {
+                    const it = items[i];
+                    it.y += it.speed;
+
+                    // Draw emoji
+                    gCtx.font = `${it.size}px serif`;
+                    gCtx.textAlign = 'center';
+                    gCtx.textBaseline = 'middle';
+                    const icon = it.type === 'heart' ? '💖' : it.type === 'star' ? '⭐' : '🌧️';
+                    gCtx.fillText(icon, it.x, it.y);
+
+                    // Collision check with basket
+                    const hitY = it.y + 12 >= basket.y - basket.h / 2 && it.y - 12 <= basket.y + basket.h / 2;
+                    const hitX = it.x >= basket.x - basket.w / 2 - 8 && it.x <= basket.x + basket.w / 2 + 8;
+
+                    if (hitY && hitX) {
+                        if (it.type === 'heart') {
+                            score += 1;
+                            addPopup(it.x, basket.y - 20, '+1 ❤️', '#f472b6');
+                        } else if (it.type === 'star') {
+                            score += 2;
+                            addPopup(it.x, basket.y - 20, '+2 ⭐', '#f5d07a');
+                        } else {
+                            score = Math.max(0, score - 1);
+                            addPopup(it.x, basket.y - 20, '-1 🌧️', '#94a3b8');
+                        }
+                        items.splice(i, 1);
+                        updateScoreUI();
+
+                        if (score >= GOAL_SCORE) {
+                            triggerGameWin();
+                        }
+                        continue;
+                    }
+
+                    if (it.y > gH + 30) {
+                        items.splice(i, 1);
+                    }
+                }
+            }
+
+            // Draw Glowing Golden Basket
+            gCtx.save();
+            gCtx.shadowColor = '#f5d07a';
+            gCtx.shadowBlur = 16;
+            const grad = gCtx.createLinearGradient(basket.x - basket.w / 2, basket.y, basket.x + basket.w / 2, basket.y);
+            grad.addColorStop(0, '#f472b6');
+            grad.addColorStop(0.5, '#f5d07a');
+            grad.addColorStop(1, '#f472b6');
+            gCtx.fillStyle = grad;
+
+            // Rounded basket shape
+            const bx = basket.x - basket.w / 2;
+            const by = basket.y - basket.h / 2;
+            gCtx.beginPath();
+            gCtx.roundRect(bx, by, basket.w, basket.h, 12);
+            gCtx.fill();
+
+            gCtx.shadowBlur = 0;
+            gCtx.font = '14px serif';
+            gCtx.textAlign = 'center';
+            gCtx.textBaseline = 'middle';
+            gCtx.fillText('💝', basket.x, basket.y + 1);
+            gCtx.restore();
+
+            // Draw Score Popups
+            for (let i = popups.length - 1; i >= 0; i--) {
+                const p = popups[i];
+                p.y -= 1.2;
+                p.alpha -= 0.025;
+                if (p.alpha <= 0) {
+                    popups.splice(i, 1);
+                    continue;
+                }
+                gCtx.save();
+                gCtx.globalAlpha = p.alpha;
+                gCtx.font = 'bold 14px Poppins, sans-serif';
+                gCtx.fillStyle = p.color;
+                gCtx.textAlign = 'center';
+                gCtx.fillText(p.text, p.x, p.y);
+                gCtx.restore();
+            }
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Mouse & Touch Controls on Game Canvas
+        function moveBasketToClientX(clientX) {
+            const rect = gameCanvas.getBoundingClientRect();
+            const relX = clientX - rect.left;
+            basket.x = Math.max(basket.w / 2, Math.min(gW - basket.w / 2, relX));
+        }
+
+        gameCanvas.addEventListener('mousemove', (e) => {
+            if (gameRunning) moveBasketToClientX(e.clientX);
+        });
+
+        gameCanvas.addEventListener('touchstart', (e) => {
+            if (gameRunning && e.touches[0]) {
+                e.preventDefault();
+                moveBasketToClientX(e.touches[0].clientX);
+            }
+        }, { passive: false });
+
+        gameCanvas.addEventListener('touchmove', (e) => {
+            if (gameRunning && e.touches[0]) {
+                e.preventDefault();
+                moveBasketToClientX(e.touches[0].clientX);
+            }
+        }, { passive: false });
+
+        // Keyboard Controls
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') keys.left = true;
+            if (e.key === 'ArrowRight') keys.right = true;
+        });
+        window.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowLeft') keys.left = false;
+            if (e.key === 'ArrowRight') keys.right = false;
+        });
+
+        // Game Buttons
+        document.getElementById('startGameBtn').addEventListener('click', resetGame);
+        document.getElementById('restartGameBtn').addEventListener('click', resetGame);
+        document.getElementById('playAgainModalBtn').addEventListener('click', resetGame);
+        document.getElementById('closeModalBtn').addEventListener('click', () => {
+            winModal.classList.add('hidden');
+            winModal.classList.remove('flex');
+        });
+
+        /* ============================================================
+           5. INTERACTIVE SEALED LOVE LETTER
+           ============================================================ */
+        const openLetterBtn = document.getElementById('openLetterBtn');
+        const letterContent = document.getElementById('letterContent');
+        const envelopePrompt = document.getElementById('envelopePrompt');
+        let letterOpen = false;
+
+        openLetterBtn.addEventListener('click', () => {
+            letterOpen = !letterOpen;
+            if (letterOpen) {
+                letterContent.classList.add('open');
+                openLetterBtn.textContent = '💖';
+                envelopePrompt.textContent = 'Aryan\'s Letter Opened ✨';
+                triggerBigCelebration();
+            } else {
+                letterContent.classList.remove('open');
+                openLetterBtn.textContent = '💌';
+                envelopePrompt.textContent = 'Open Aryan\'s Letter 💌';
+            }
+        });
+
+        /* ============================================================
+           INITIALIZATION ON WINDOW LOAD
+           ============================================================ */
+        window.onload = function () {
+            resizeBgCanvas();
+            initBgElements();
+            animateBg();
+
+            renderQuote(0);
+
+            resizeGameCanvas();
+            gameLoop();
+        };
+
+        window.addEventListener('resize', () => {
+            resizeBgCanvas();
+            initBgElements();
+            resizeGameCanvas();
+        });
+    </script>
+</body>
+</html>
